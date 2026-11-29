@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <%- include('partials/header.ejs') %>
+    <h1><%= title %></h1>
+    <% console.log(items) %>
+    <% if (items.length !== 0) { %>
+      <ul class="no-bullets">
+          <% items.forEach(item => { %>
+          <li>
+            <article>
+            <h3><%= item.title %></h3>
+            <p><%= item.description %></p>
+            <a href="/list/update/<%= item._id %>" class="btn btn-primary d-inline">Update</a>
+            <a href="/list/delete/<%= item._id %>" class="btn btn-primary d-inline">Delete</a>            
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <a href="/list/new" class="btn btn-primary">Add A New Item</a>
+  </body>
+  <div>
+      <!--Calls the footer partial-->
+      <%- include('partials/footer.ejs') %>
+  </div>
+</html>
