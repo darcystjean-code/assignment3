@@ -8,6 +8,11 @@
     <%- include('partials/header.ejs') %>
     <h1><%= title %></h1>
     <% console.log(items) %>
+    <% if (success) { %>
+      <script>
+        alert("Item deleted successfully!")
+      </script>
+    <% } %> 
     <% if (items.length !== 0) { %>
       <ul class="no-bullets">
           <% items.forEach(item => { %>

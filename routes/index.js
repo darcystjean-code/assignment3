@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 var Item = require('../models/item');
 
+
 /* GET home page. */
 router.get('/', function(req, res, next) {
   res.render('index', { title: 'To-Do List' });
@@ -12,7 +13,7 @@ router.get('/list', async function(req, res, next) {
   try {
     var items = await Item.find({});
     console.log(items);
-    res.render('list', { title: 'To-Do List', items: items });
+    res.render('list', { title: 'To-Do List', items: items, success: req.query.success });
   } catch (error) {
     next(error);
   }
@@ -51,7 +52,7 @@ router.post('/list/update/:itemId', async function(req, res, next) {
 
 router.get('/list/delete/:itemId', async function(req, res, next) {
   await Item.deleteOne({_id: req.params.itemId })
-  res.redirect(303, '/list');
+  res.redirect(303, '/list?success=True');
 });
 
 
