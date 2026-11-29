@@ -5,8 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const { loadEnvFile } = require('node:process');
 loadEnvFile('.env');
-var session = require('express-session')
-var flash = require('connect-flash');
+
 
 
 var indexRouter = require('./routes/index');
