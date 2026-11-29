@@ -7,21 +7,24 @@
   <body>
     <%- include('partials/header.ejs') %>
     <h1><%= title %></h1>
-    <% console.log(items) %>
+    <!--Checks if success variable exists. if so, trigger an alert-->
     <% if (success) { %>
       <script>
         alert("Item deleted successfully!")
       </script>
     <% } %> 
+    <!--If items array exists, iterate -->
     <% if (items.length !== 0) { %>
       <ul class="no-bullets">
+        <!--Iterates over the items array and adds it to the list item-->
           <% items.forEach(item => { %>
           <li>
             <article>
             <h3><%= item.title %></h3>
             <p><%= item.description %></p>
             <a href="/list/update/<%= item._id %>" class="btn btn-primary d-inline">Update</a>
-            <a href="/list/delete/<%= item._id %>" class="btn btn-primary d-inline">Delete</a>            
+            <a href="/list/delete/<%= item._id %>" class="btn btn-primary d-inline">Delete</a>   
+            </article>         
           </li>
         <% }) %>
       </ul>
