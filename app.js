@@ -7,7 +7,7 @@ const { loadEnvFile } = require('node:process');
 loadEnvFile('.env');
 
 
-
+// variable defines for the index routes
 var indexRouter = require('./routes/index');
 
 
@@ -15,6 +15,7 @@ var app = express();
 
 var mongoose = require('mongoose');
 
+// connects to mongodb using environment variables
 if (process.env.MONGODB_URI) {
   mongoose.connection.once('open', function() {
     console.log('MongoDB connected'); 
